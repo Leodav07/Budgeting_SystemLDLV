@@ -14,9 +14,9 @@ public class DBConnection {
     public Connection getConnection() throws SQLException {
         try {
             conn = DriverManager.getConnection(
-                    "jdbc:mysql://localhost/budget_system",
-                    "root",
-                    "hihi1213");
+                    URL,
+                    USER,
+                    PASSWORD);
 
             System.out.println("Connected to database");
             return conn;
