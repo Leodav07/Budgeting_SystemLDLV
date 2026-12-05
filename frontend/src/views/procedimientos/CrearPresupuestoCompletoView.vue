@@ -4,6 +4,7 @@ import { presupuestoService } from '@/services/presupuestoService'
 import { useSession } from '@/services/session'
 import { useToast } from '@/composables/useToast'
 import AppAlert from '@/components/AppAlert.vue'
+import { hoyLocal } from '@/utils/fecha'
 
 const session = useSession()
 const toast = useToast()
@@ -12,8 +13,8 @@ const emptyForm = () => ({
   p_usuario_dni: '',
   p_nombre: '',
   p_descripcion: '',
-  p_periodo_inicio: new Date().toISOString().slice(0, 10),
-  p_periodo_fin: new Date().toISOString().slice(0, 10),
+  p_periodo_inicio: hoyLocal(),
+  p_periodo_fin: hoyLocal(),
 })
 
 const form = reactive(emptyForm())

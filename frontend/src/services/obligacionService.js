@@ -15,7 +15,7 @@ import { http, request } from './http'
  * soportar "sin filtro"). Hasta que eso se ajuste en el backend, esta pantalla
  * no ofrece una opción "todas", solo vigentes / no vigentes.
  *
- * `eliminar` es un PATCH (baja lógica), con body { p_modificado_por }.
+ * `eliminar` es un DELETE HTTP (baja lógica en BD), con body { p_modificado_por }.
  */
 export const obligacionService = {
   listarPorUsuario(usuarioDni, vigente) {
@@ -40,7 +40,8 @@ export const obligacionService = {
   },
 
   eliminar(id, payload) {
-    // payload: { p_modificado_por }
-    return request(http.patch(`/api/obligaciones/${id}`, payload))
+    // payload: { p_modificado_por }. ObligacionRoutes registra DELETE /api/obligaciones/{id}
+    // y el controller lee el body, por eso axios lo manda en `data`.
+    return request(http.delete(`/api/obligaciones/${id}`, { data: payload }))
   },
 }

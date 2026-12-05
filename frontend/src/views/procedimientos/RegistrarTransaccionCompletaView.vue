@@ -4,6 +4,7 @@ import { transaccionService, TRANSACCION_TIPOS, METODOS_PAGO } from '@/services/
 import { useSession } from '@/services/session'
 import { useToast } from '@/composables/useToast'
 import AppAlert from '@/components/AppAlert.vue'
+import { hoyLocal } from '@/utils/fecha'
 
 const session = useSession()
 const toast = useToast()
@@ -17,7 +18,7 @@ const emptyForm = () => ({
   p_tipo: 'gasto',
   p_descripcion: '',
   p_monto: '',
-  p_fecha: new Date().toISOString().slice(0, 10),
+  p_fecha: hoyLocal(),
   p_metodo_pago: 'efectivo',
   p_num_factura: '',
   p_observaciones: '',

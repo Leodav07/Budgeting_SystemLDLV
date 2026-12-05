@@ -187,7 +187,7 @@ public class ReporteRepository {
                 result.getInt("vence_dia"),
                 result.getInt("id_obligacion"),
                 result.getInt("dias_restantes"),
-                (Date) result.getObject("fecha_ultimo_pago"),
+                (LocalDateTime) result.getObject("fecha_ultimo_pago"),
                 result.getString("estado")
 
         );

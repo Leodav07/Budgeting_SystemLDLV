@@ -9,6 +9,7 @@ import AppAlert from '@/components/AppAlert.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import { hoyLocal } from '@/utils/fecha'
 
 const route = useRoute()
 const router = useRouter()
@@ -77,7 +78,7 @@ function openCreate() {
     p_descripcion: '',
     p_monto_fijo: '',
     p_vence_dia: 1,
-    p_fecha_inicio: new Date().toISOString().slice(0, 10),
+    p_fecha_inicio: hoyLocal(),
     p_fecha_final: '',
   })
   Object.keys(createErrors).forEach((k) => delete createErrors[k])
@@ -225,7 +226,7 @@ async function confirmDelete() {
     <div class="app-topbar">
       <div>
         <h2>Obligaciones fijas</h2>
-        <p>Pagos recurrentes por usuario. La baja es lógica (PATCH, con <code>p_modificado_por</code>).</p>
+        <p>Pagos recurrentes de cada usuario. Al dar de baja una obligación, deja de estar vigente pero se conserva su historial.</p>
       </div>
       <button class="btn btn-primary" @click="openCreate">+ Nueva obligación</button>
     </div>
@@ -274,7 +275,7 @@ async function confirmDelete() {
           <tbody>
             <tr v-for="(o, i) in obligaciones" :key="i">
               <td>{{ o.nombre_obligacion }}</td>
-              <td class="cell-muted">{{ o.nombre_subcategoria }}</td>
+              <td class="cell-muted">{{ o.nombre_subcategoria || `Subcategoría #${o.id_subcategoria}` }}</td>
               <td class="cell-num">{{ Number(o.monto_fijo).toLocaleString('es', { style: 'currency', currency: 'USD' }) }}</td>
               <td class="cell-num">{{ o.vence_dia }}</td>
               <td class="cell-muted">{{ fmtFecha(o.fecha_incio) }} → {{ fmtFecha(o.fecha_final) }}</td>

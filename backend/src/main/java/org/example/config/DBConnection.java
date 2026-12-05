@@ -7,6 +7,10 @@ import java.sql.SQLException;
 
 public class DBConnection {
     Connection conn = null;
+    private static final String URL = System.getenv("DB_URL");
+    private static final String USER = System.getenv("DB_USER");
+    private static final String PASSWORD = System.getenv("DB_PASSWORD");
+
     public Connection getConnection() throws SQLException {
         try {
             conn = DriverManager.getConnection(
@@ -22,7 +26,7 @@ public class DBConnection {
             System.out.println("VendorError: " + ex.getErrorCode());
 
         }
-        return conn;
+    return conn;
     }
 }
 

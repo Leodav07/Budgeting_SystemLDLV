@@ -9,6 +9,7 @@ import AppAlert from '@/components/AppAlert.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import { ahoraLocalInput } from '@/utils/fecha'
 
 const route = useRoute()
 const router = useRouter()
@@ -64,7 +65,7 @@ const emptyCreate = () => ({
   p_tipo: 'gasto',
   p_descripcion: '',
   p_monto: '',
-  p_fecha_ocurrido: new Date().toISOString().slice(0, 16),
+  p_fecha_ocurrido: ahoraLocalInput(),
   p_metodo_pago: 'efectivo',
   p_num_factura: '',
   p_observaciones: '',
